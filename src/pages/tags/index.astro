@@ -48,6 +48,8 @@ const tags = allSlugs
       total: count.posts + count.projects,
     };
   })
+  // Only list tags that have a generated page (used by at least one entry).
+  .filter((tag) => tag.total > 0)
   .sort(
     (left, right) =>
       right.total - left.total || left.label.localeCompare(right.label),
