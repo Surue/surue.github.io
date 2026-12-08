@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
+---
+
+<BaseLayout
+  title="Search"
+  description="Search articles, courses and projects."
+>
+  <section class="card search-page">
+    <p class="eyebrow">Search</p>
+    <h1 class="section-title">Find an article, a course or a project</h1>
+    <PagefindConfig />
+    <pagefind-input autofocus></pagefind-input>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results></pagefind-results>
+    <noscript>
+      <p class="section-copy">Search needs JavaScript. Browse the
+        <a href="/blog/">articles</a> or <a href="/tags/">topics</a> instead.</p>
+    </noscript>
+  </section>
+</BaseLayout>

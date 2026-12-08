@@ -946,3 +946,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Search page (Pagefind component UI) ───────────────────────── */
+/* Map Pagefind's theme variables to the site tokens so results follow
+   the light/dark theme. */
+.search-page {
+  display: grid;
+  gap: var(--sp-4);
+  --pf-text: var(--text);
+  --pf-text-secondary: var(--text-muted);
+  --pf-text-muted: var(--text-soft);
+  --pf-background: var(--bg-elevated);
+  --pf-border: var(--panel-border);
+  --pf-border-focus: var(--accent);
+  --pf-hover: var(--bg-soft);
+  --pf-skeleton: var(--bg-soft);
+  --pf-skeleton-shine: var(--bg-soft-strong);
+  --pf-mark: var(--accent);
+  --pf-outline-focus: var(--accent);
+  --pf-border-radius: var(--radius-sm);
+  --pf-font: var(--font-sans);
+}

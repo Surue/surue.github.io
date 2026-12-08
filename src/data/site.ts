@@ -36,6 +36,11 @@ export const navigation: NavItem[] = [
         description: 'Articles, tutorials, and technical write-ups.',
     },
     {
+        href: '/search/',
+        label: 'Search',
+        description: 'Full-text search across articles and projects.',
+    },
+    {
         href: '/about/',
         label: 'About',
         description: 'Career summary, teaching, and focus areas.',

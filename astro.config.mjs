@@ -4,6 +4,7 @@ import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import pagefind from 'astro-pagefind';
 import legacyRedirects from './integrations/legacy-redirects.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -40,5 +41,7 @@ export default defineConfig({
         react(),
         sitemap(),
         legacyRedirects(),
+        // Indexes pages marked with data-pagefind-body (articles, projects).
+        pagefind(),
     ],
 });
