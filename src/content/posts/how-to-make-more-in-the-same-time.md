@@ -8,7 +8,7 @@ tags:
   - game-engine
 languages:
   - cpp
-thumbnail: /assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/3_frames_threads.png
+thumbnail: ../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/3_frames_threads.png
 type: course
 series: POK Engine Journal
 series_order: 2
@@ -51,19 +51,19 @@ The implementation used four active threads to match the platform target:
 - Audio thread through FMOD's own threading support
 - Worker thread for asynchronous support tasks such as loading resources
 
-![Threads over one frame](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/1_frame_threads.png)
+![Threads over one frame](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/1_frame_threads.png)
 
 ### Being one frame behind
 
 One tradeoff of this system is that rendering can happen one frame behind the logic state. In this project that was acceptable because the priority was not twitch precision but the number of objects and effects visible at the same time.
 
-![Threads over three frames](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/3_frames_threads.png)
+![Threads over three frames](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/3_frames_threads.png)
 
 ### Create an execution loop
 
 To know exactly when data is safe to access, the execution loop becomes a design priority.
 
-![Execution loop](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/execution_loop.png)
+![Execution loop](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/execution_loop.png)
 
 The logic side handled physics, input, game update, and draw-data preparation. The render side handled culling and rendering. The end-of-frame pass was the one place guaranteed to be free of concurrent access, which made it the right moment for scene reloads or other sensitive operations.
 
@@ -76,15 +76,15 @@ Copying data across threads has two main costs:
 
 The practical answer was to copy only the rendering data actually needed by the GPU and reserve memory for bounded systems in advance.
 
-![Memory allocation without reserve](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/memory_allocation.png)
+![Memory allocation without reserve](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/memory_allocation.png)
 
-![Memory reservation](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/memory_reservation.png)
+![Memory reservation](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/memory_reservation.png)
 
 ## After thoughts
 
 This implementation was simple, maintainable, and a good fit for the needs of the project. Its main limitation is that a finished thread may end up waiting instead of immediately taking on more granular work. That is where more advanced systems such as job systems become interesting, but they also raise complexity considerably.
 
-![Thread waiting](/assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/thread_doing_nothing.png)
+![Thread waiting](../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/thread_doing_nothing.png)
 
 ### Good resources
 

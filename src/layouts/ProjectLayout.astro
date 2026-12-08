@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { responsiveWidths } from "@/utils/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TagPill from "@/components/TagPill.astro";
 
@@ -8,7 +11,9 @@ type Props = {
   role?: string;
   type?: "pro" | "school" | "jam" | "perso";
   lastUpdate?: Date;
-  thumbnail?: string;
+  thumbnail?: ImageMetadata;
+  /** Link preview image URL (see src/pages/og/). */
+  socialImage?: string;
   tags?: string[];
   languages?: string[];
   github?: string;
@@ -25,6 +30,7 @@ const {
   type,
   lastUpdate,
   thumbnail,
+  socialImage,
   tags = [],
   languages = [],
   github,
@@ -58,7 +64,7 @@ const links = [
 const hasMeta = role || typeLabel || formattedDate || jamName;
 ---
 
-<BaseLayout title={title} description={description} image={thumbnail}>
+<BaseLayout title={title} description={description} image={socialImage}>
   <article class="project-shell" data-pagefind-body>
     <header class="project-hero card">
       <p class="eyebrow">Project</p>
@@ -135,11 +141,14 @@ const hasMeta = role || typeLabel || formattedDate || jamName;
 
       {
         thumbnail ? (
-          <img
+          <Image
             class="article-thumbnail"
             src={thumbnail}
             alt={title}
+            widths={responsiveWidths(thumbnail, [640, 960, 1280])}
+            sizes="(max-width: 900px) 100vw, 900px"
             loading="eager"
+            fetchpriority="high"
           />
         ) : null
       }

@@ -9,7 +9,7 @@ tags:
   - unity
 languages:
   - csharp
-thumbnail: /assets/images/projects/spongebob_patty_pursuit_2/spongebob_patty_pursuit_2_thumbnail.jpg
+thumbnail: ../../assets/images/projects/spongebob_patty_pursuit_2/spongebob_patty_pursuit_2_thumbnail.jpg
 featured: false
 draft: false
 ---

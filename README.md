@@ -23,6 +23,9 @@ npm run preview   # serve the production build
 npm run check     # type-check Astro, TS and content
 ```
 
+The first build optimizes every image and takes about a minute; later builds reuse
+`.cache/astro` and take a few seconds (CI caches it too).
+
 VS Code tasks for `dev` and `build` are available in `.vscode/tasks.json`.
 
 ## Project structure
@@ -38,14 +41,19 @@ VS Code tasks for `dev` and `build` are available in `.vscode/tasks.json`.
 | `src/layouts/` | Base, article and project layouts |
 | `src/pages/` | Routes |
 | `src/styles/` | Design tokens and global styles |
-| `public/assets/` | Static images and files, served as-is |
+| `src/assets/images/` | Images (optimized at build time: WebP, responsive sizes) |
+| `public/` | Files served as-is (favicon, PDF) |
 
 ## Writing an article
 
 1. Create `src/content/posts/<slug>.md` (or `.mdx` to use components).
 2. Fill the frontmatter defined in `src/content/config.ts` (`title`, `date`, `tags`,
    `type`, optional `series` / `series_order` / `level`). Keep `draft: true` until ready.
-3. Put images in `public/assets/images/posts/<slug>/`.
+3. Put images in `src/assets/images/posts/<slug>/` and reference them with a relative
+   path, e.g. `thumbnail: ../../assets/images/posts/<slug>/cover.png` and
+   `![Alt text](../../assets/images/posts/<slug>/figure.png)`. In MDX components,
+   import the image (`import figure from "@/assets/images/..."`) and pass it as `src`.
+   Prefer animated WebP over GIF for animations.
 4. Run `npm run check` and `npm run build` before publishing.
 
 ## Deployment

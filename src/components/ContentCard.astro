@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { responsiveWidths } from "@/utils/images";
 import TagPill from "@/components/TagPill.astro";
 
 type EntryData = {
@@ -6,7 +9,7 @@ type EntryData = {
     description?: string;
     excerpt?: string;
     tags?: string[];
-    thumbnail?: string;
+    thumbnail?: ImageMetadata;
     type?: string;
     role?: string;
     date?: Date;
@@ -36,10 +39,11 @@ const metaParts = [
     {
         entry.data.thumbnail ? (
             <a class="content-card__media" href={href}>
-                <img
+                <Image
                     src={entry.data.thumbnail}
                     alt={entry.data.title}
-                    loading="lazy"
+                    widths={responsiveWidths(entry.data.thumbnail, [400, 800])}
+                    sizes="(max-width: 700px) 100vw, 400px"
                 />
             </a>
         ) : null

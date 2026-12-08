@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { responsiveWidths } from "@/utils/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TagPill from "@/components/TagPill.astro";
 import "katex/dist/katex.min.css";
@@ -9,7 +12,9 @@ type Props = {
   date: Date;
   updated?: Date;
   tags?: string[];
-  thumbnail?: string;
+  thumbnail?: ImageMetadata;
+  /** Link preview image URL (see src/pages/og/). */
+  socialImage?: string;
   type?: "article" | "course" | "note" | "devlog";
   series?: string;
   series_order?: number;
@@ -24,6 +29,7 @@ const {
   updated,
   tags = [],
   thumbnail,
+  socialImage,
   type = "article",
   series,
   series_order,
@@ -50,7 +56,7 @@ const fmt = (d: Date) =>
 <BaseLayout
   title={title}
   description={description}
-  image={thumbnail}
+  image={socialImage}
   ogType="article"
   publishedTime={date}
   modifiedTime={updated}
@@ -122,11 +128,14 @@ const fmt = (d: Date) =>
 
       {
         thumbnail ? (
-          <img
+          <Image
             class="article-thumbnail"
             src={thumbnail}
             alt={title}
+            widths={responsiveWidths(thumbnail, [640, 960, 1280])}
+            sizes="(max-width: 900px) 100vw, 900px"
             loading="eager"
+            fetchpriority="high"
           />
         ) : null
       }

@@ -26,6 +26,13 @@
     max-width: 100%;
   }
 
+  /* <Image> sets width/height attributes (to reserve space and avoid layout
+     shift); keep the intrinsic ratio instead of a fixed pixel height. */
+  img,
+  video {
+    height: auto;
+  }
+
   button {
     cursor: pointer;
     font: inherit;

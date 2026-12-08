@@ -7,7 +7,7 @@ updated: 2020-04-08
 tags:
   - post-mortem
 languages: []
-thumbnail: /assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/switch_game.png
+thumbnail: ../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/switch_game.png
 type: devlog
 series: POK Engine Journal
 series_order: 3
@@ -20,7 +20,7 @@ draft: false
 
 If the previous articles focused on the engine itself, it is important to bring the whole project back into scope. At the end of September, three classmates, our teacher, and I started discussing our specialization project. The goal was to spend six months building a game for Nintendo Switch using a custom engine, while each programmer pushed deeper into the area they cared about most.
 
-![Image of the game on the Switch](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/switch_game.png)
+![Image of the game on the Switch](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/switch_game.png)
 
 ## Pre-production
 
@@ -43,7 +43,7 @@ The initial structure was:
 
 Over six months the team grew to roughly fifteen developers, especially on the tools side.
 
-![Evolution of the team over 6 months](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/programmer_team_evolution.png)
+![Evolution of the team over 6 months](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/programmer_team_evolution.png)
 
 #### Lead programmer
 
@@ -73,13 +73,13 @@ The project was organized in two-week sprints, with four major phases for the pr
 - Game critical: two months for all core gameplay features
 - Game plus: final month for extra enhancements
 
-![Milestones](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/milestones.png)
+![Milestones](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/milestones.png)
 
 #### Code review
 
 Even as students, everyone had different strengths and weaknesses. To make better use of that, we introduced code review on every task. It forced people to read each other's work, understand it, and provide constructive feedback. Some tasks had to be redone multiple times before approval, but the quality bar rose quickly across the team.
 
-![Task flow](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/task_steps.JPG)
+![Task flow](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/task_steps.JPG)
 
 ## Production
 
@@ -96,7 +96,7 @@ To keep every team productive, systems used by others had to be understandable, 
 - an interface layer exposed early so other developers could work against it
 - a hidden implementation layer that could still evolve behind the scenes
 
-![Interface and implementation split](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/interface_hidden.JPG)
+![Interface and implementation split](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/interface_hidden.JPG)
 
 That structure made it possible to ship unfinished but usable functionality early, then return later for optimization.
 
@@ -116,7 +116,7 @@ Working in a school project with competing priorities, changing stress levels, a
 - better separation of tasks depending on personal motivation and involvement
 - explicit discussions about what the project was supposed to be
 
-![Daily images on Slack](/assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/slack_images.png)
+![Daily images on Slack](../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/slack_images.png)
 
 ## After thoughts
 

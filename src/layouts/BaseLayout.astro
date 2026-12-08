@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 type Props = {
   title: string;
   description?: string;
-  /** Social preview image: absolute URL or site-relative path. */
+  /** Link preview image: site-relative path, e.g. /og/blog/<id>.jpg */
   image?: string;
   /** Open Graph type: "article" for posts, "website" otherwise. */
   ogType?: "website" | "article";

@@ -24,6 +24,7 @@ const { Content } = await render(entry);
   type={entry.data.type}
   lastUpdate={entry.data.last_update}
   thumbnail={entry.data.thumbnail}
+  socialImage={entry.data.thumbnail ? `/og/projects/${entry.id}.jpg` : undefined}
   tags={entry.data.tags}
   languages={entry.data.languages}
   github={entry.data.github ?? entry.data.github_repo}

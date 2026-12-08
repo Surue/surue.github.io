@@ -9,7 +9,7 @@ tags:
   - game-engine
 languages:
   - cpp
-thumbnail: /assets/images/projects/pok_project/stars_of_anarchy_key_image.JPG
+thumbnail: ../../assets/images/projects/pok_project/stars_of_anarchy_key_image.JPG
 featured: true
 draft: false
 ---
@@ -20,7 +20,7 @@ The Pok Project was a six-month school project where we built a **3D game engine
 
 # Result
 
-![Pok scene building](/assets/images/projects/pok_project/pok-building.webp)
+![Pok scene building](../../assets/images/projects/pok_project/pok-building.webp)
 
 The engine and the required tools were successfully built. The game itself remained closer to an early prototype, but the project was still an excellent learning experience.
 
@@ -39,7 +39,7 @@ You can also read the articles on the [particle system](/blog/particle-systems/)
 
 # Lead Programmer with 15 members
 
-![Project hierarchy](/assets/images/projects/pok_project/prog-hierarchy.png)
+![Project hierarchy](../../assets/images/projects/pok_project/prog-hierarchy.png)
 
 My main tasks as lead programmer were:
 
@@ -60,7 +60,7 @@ Later on, underclassmen joined to build tools for both Unity and our custom engi
 
 # Building a custom game engine
 
-![Engine architecture](/assets/images/projects/pok_project/ecs-architecture.png)
+![Engine architecture](../../assets/images/projects/pok_project/ecs-architecture.png)
 
 As lead engine, I had to:
 

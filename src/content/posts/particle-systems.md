@@ -9,7 +9,7 @@ tags:
   - optimization
 languages:
   - cpp
-thumbnail: /assets/images/posts/2020_04_07_particle_system/particle_simple.webp
+thumbnail: ../../assets/images/posts/2020_04_07_particle_system/particle_simple.webp
 type: course
 series: POK Engine Journal
 series_order: 1
@@ -28,7 +28,7 @@ This post focuses mainly on the implementation of a particle system and the opti
 
 Particles are lightweight objects drawn on the screen with a texture. In video games they are often used to represent impacts, explosions, blood splashes, or other transient effects. A particle usually has a lifetime and a speed, while the particle system is responsible for spawning particles, keeping track of active instances, and defining how they are created and initialized in the world. More advanced systems also rely on particle emitters that define the shape and rules used to emit them.
 
-![Simple red particle](/assets/images/posts/2020_04_07_particle_system/particle_simple.webp)
+![Simple red particle](../../assets/images/posts/2020_04_07_particle_system/particle_simple.webp)
 
 ### Needs of the game
 
@@ -107,7 +107,7 @@ To align data and improve performance, it helps to stop thinking in terms of obj
 
 That allows loops to focus on one kind of operation at a time.
 
-![Aligned particle in array](/assets/images/posts/2020_04_07_particle_system/particles_alignement.png)
+![Aligned particle in array](../../assets/images/posts/2020_04_07_particle_system/particles_alignement.png)
 
 ```c
 // Code to check life time of a particle
@@ -133,7 +133,7 @@ Adding a condition everywhere would work, but it would make optimization harder.
 
 A simpler strategy is to keep living particles at the front of the arrays and dead ones at the end by swapping them when needed. That keeps the update loops branch-light and avoids rechecking death in every pass.
 
-![Swap of dead particle](/assets/images/posts/2020_04_07_particle_system/particle_swap.png)
+![Swap of dead particle](../../assets/images/posts/2020_04_07_particle_system/particle_swap.png)
 
 ### Sorting
 
@@ -141,7 +141,7 @@ Particles often need to be sorted from farthest to closest relative to the camer
 
 To avoid sorting every array, one useful trick is to sort positions and keep a sorted index array, then access the rest of the data through that index. This reduces how much data has to move.
 
-![Sorted particles array](/assets/images/posts/2020_04_07_particle_system/particles_sorted.png)
+![Sorted particles array](../../assets/images/posts/2020_04_07_particle_system/particles_sorted.png)
 
 Another optimization is to avoid square roots when possible. Using Manhattan distance does not produce the exact geometric distance, but it is often consistent enough to preserve the ordering needed for sorting.
 
@@ -151,7 +151,7 @@ The last optimization target is the GPU. GPUs are good at drawing the same objec
 
 One practical answer is GPU instancing. Since each particle only needs the same textured quad to be drawn many times, instancing lets the GPU render that repeated geometry much more efficiently.
 
-![Particles fountain](/assets/images/posts/2020_04_07_particle_system/particle_confetti.webp)
+![Particles fountain](../../assets/images/posts/2020_04_07_particle_system/particle_confetti.webp)
 
 ## After thoughts
 

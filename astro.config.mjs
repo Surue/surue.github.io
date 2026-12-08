@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, sharpImageService } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
@@ -12,9 +12,17 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
     site: 'https://surue.github.io',
     output: 'static',
+    // Outside node_modules so CI can keep optimized images between runs
+    // (npm ci wipes node_modules). See .github/workflows/deploy.yml.
+    cacheDir: './.cache/astro',
     trailingSlash: 'always',
     // Astro 7 defaults to 'jsx', which drops whitespace between inline elements.
     compressHTML: true,
+    image: {
+        // Long animated WebPs (hundreds of frames) exceed sharp's default
+        // pixel limit, which counts every frame.
+        service: sharpImageService({ limitInputPixels: 1_000_000_000 }),
+    },
     markdown: {
         // Astro 7 defaults to the Sätteri processor; remark/rehype plugins
         // (math, Expressive Code) need the unified pipeline.

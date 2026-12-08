@@ -26,6 +26,7 @@ const rt = readingTime(entry.body);
   updated={entry.data.updated}
   tags={entry.data.tags}
   thumbnail={entry.data.thumbnail}
+  socialImage={entry.data.thumbnail ? `/og/blog/${entry.id}.jpg` : undefined}
   type={entry.data.type}
   series={entry.data.series}
   series_order={entry.data.series_order}

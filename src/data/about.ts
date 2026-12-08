@@ -1,3 +1,13 @@
+import iconIconCode from '@/assets/images/about/icon_code.png';
+import iconSoftSkills from '@/assets/images/about/soft_skills.png';
+import iconLogoCSharp from '@/assets/images/about/Logo_C_sharp.svg.png';
+import iconUiUxIcon from '@/assets/images/about/ui_ux_icon.png';
+import iconLogoUnity from '@/assets/images/about/Logo_Unity.png';
+import iconMethodeAgile from '@/assets/images/about/methode_agile.png';
+import iconIsoCLogo from '@/assets/images/about/ISO_C++_Logo.svg.png';
+import iconJira from '@/assets/images/about/jira.svg';
+import iconGitIcon from '@/assets/images/about/Git_icon.png';
+
 export const aboutSections = [
     { id: 'profile', label: 'Profile' },
     { id: 'experience', label: 'Experience' },
@@ -115,7 +125,7 @@ export const education = [
 export const skillCards = [
     {
         title: 'Programming foundations',
-        icon: '/assets/images/about/icon_code.png',
+        icon: iconIconCode,
         items: [
             'More than 15 years of programming across personal, academic, and professional work.',
             'Experience spanning gameplay, tools, systems, engines, and team-facing technical work.',
@@ -124,7 +134,7 @@ export const skillCards = [
     },
     {
         title: 'Soft skills',
-        icon: '/assets/images/about/soft_skills.png',
+        icon: iconSoftSkills,
         items: [
             'Used to technical discussions with designers, artists, production, and programming teams.',
             'Teaching and lead roles strengthened communication, mentoring, and feedback practices.',
@@ -132,7 +142,7 @@ export const skillCards = [
     },
     {
         title: 'C#',
-        icon: '/assets/images/about/Logo_C_sharp.svg.png',
+        icon: iconLogoCSharp,
         items: [
             'Daily production language since 2017.',
             'Used across multiple professional projects and shared frameworks.',
@@ -140,7 +150,7 @@ export const skillCards = [
     },
     {
         title: 'Developer UX',
-        icon: '/assets/images/about/ui_ux_icon.png',
+        icon: iconUiUxIcon,
         items: [
             'Building user interfaces and tools for other developers and content teams.',
             'Working across external tools such as Photoshop, Maya, FMOD, and Toon Boom when workflows require it.',
@@ -148,7 +158,7 @@ export const skillCards = [
     },
     {
         title: 'Unity',
-        icon: '/assets/images/about/Logo_Unity.png',
+        icon: iconLogoUnity,
         items: [
             'Daily Unity use since 2017.',
             'Shipped professional work across gameplay, systems, and tools programming.',
@@ -157,7 +167,7 @@ export const skillCards = [
     },
     {
         title: 'Agile practices',
-        icon: '/assets/images/about/methode_agile.png',
+        icon: iconMethodeAgile,
         items: [
             'Hands-on use of agile ceremonies and planning structures in production.',
             'Clear understanding of how rituals support delivery when they are applied pragmatically.',
@@ -165,7 +175,7 @@ export const skillCards = [
     },
     {
         title: 'C++',
-        icon: '/assets/images/about/ISO_C++_Logo.svg.png',
+        icon: iconIsoCLogo,
         items: [
             'Three years of intensive education using C++.',
             'Still used for personal work and technical exploration around runtime systems.',
@@ -173,7 +183,7 @@ export const skillCards = [
     },
     {
         title: 'Planning and tracking',
-        icon: '/assets/images/about/jira.svg',
+        icon: iconJira,
         items: [
             'Extensive Jira usage across project, milestone, and individual task tracking.',
             'Comfortable handling work from OKRs down to implementation-level tickets.',
@@ -181,7 +191,7 @@ export const skillCards = [
     },
     {
         title: 'Git',
-        icon: '/assets/images/about/Git_icon.png',
+        icon: iconGitIcon,
         items: [
             'Using Git since 2017 with branch, review, and collaboration workflows.',
             'Experience bridging Git and SVN practices on larger projects.',

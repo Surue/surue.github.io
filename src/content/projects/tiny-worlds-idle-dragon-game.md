@@ -9,7 +9,7 @@ tags:
   - unity
 languages:
   - csharp
-thumbnail: /assets/images/projects/tiny_worlds/tiny_worlds_thumbnail.webp
+thumbnail: ../../assets/images/projects/tiny_worlds/tiny_worlds_thumbnail.webp
 featured: false
 draft: false
 ---

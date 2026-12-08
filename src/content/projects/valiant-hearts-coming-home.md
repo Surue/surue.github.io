@@ -11,7 +11,7 @@ tags:
   - unity
 languages:
   - csharp
-thumbnail: /assets/images/projects/valiant_hearts/valiant_hearts_thumbnail.jpg
+thumbnail: ../../assets/images/projects/valiant_hearts/valiant_hearts_thumbnail.jpg
 featured: false
 draft: false
 ---

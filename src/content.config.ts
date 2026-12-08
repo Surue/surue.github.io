@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
         title: z.string(),
         description: z.string().optional(),
         excerpt: z.string().optional(),
@@ -12,7 +12,8 @@ const posts = defineCollection({
         updated: z.coerce.date().optional(),
         tags: z.array(z.string()).default([]),
         languages: z.array(z.string()).default([]),
-        thumbnail: z.string().optional(),
+        // Path relative to the entry, e.g. ../../assets/images/posts/<slug>/cover.png
+        thumbnail: image().optional(),
         draft: z.boolean().default(false),
         // Editorial metadata
         type: z.enum(['article', 'course', 'note', 'devlog']).default('article'),
@@ -25,7 +26,7 @@ const posts = defineCollection({
 
 const projects = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
         title: z.string(),
         description: z.string().optional(),
         excerpt: z.string().optional(),
@@ -34,7 +35,8 @@ const projects = defineCollection({
         last_update: z.coerce.date().optional(),
         tags: z.array(z.string()).default([]),
         languages: z.array(z.string()).default([]),
-        thumbnail: z.string().optional(),
+        // Path relative to the entry, e.g. ../../assets/images/posts/<slug>/cover.png
+        thumbnail: image().optional(),
         github: z.string().optional(),
         github_repo: z.string().optional(),
         gitlab: z.string().optional(),

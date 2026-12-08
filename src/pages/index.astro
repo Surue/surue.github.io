@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import { responsiveWidths } from "@/utils/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ContentCard from "@/components/ContentCard.astro";
 import TagPill from "@/components/TagPill.astro";
@@ -110,10 +112,12 @@ const changelogEntries = [
         <aside class="hero-panel feature-panel">
           <p class="eyebrow">Now loading</p>
           {latestPost.data.thumbnail ? (
-            <img
+            <Image
               class="feature-panel__image"
               src={latestPost.data.thumbnail}
               alt={latestPost.data.title}
+              widths={responsiveWidths(latestPost.data.thumbnail, [480, 800, 1200])}
+              sizes="(max-width: 900px) 100vw, 600px"
             />
           ) : null}
           <h2>{latestPost.data.title}</h2>

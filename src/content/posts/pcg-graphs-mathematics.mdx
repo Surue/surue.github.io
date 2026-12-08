@@ -7,7 +7,7 @@ updated: 2026-04-04
 tags:
   - pcg
 languages: []
-thumbnail: /assets/images/projects/space_dwarf/space_dwarf.png
+thumbnail: ../../assets/images/projects/space_dwarf/space_dwarf.png
 type: course
 level: intermediate
 series: Procedural Generation and Graphs
@@ -21,6 +21,10 @@ import ImageWithCaption from "@/components/ImageWithCaption.astro";
 import { defineGraphPreset } from "@/data/graph-presets";
 import Admonition from "@/components/Admonition.astro";
 import Columns from "@/components/Columns.astro";
+import bindingOfIsaac from "@/assets/images/posts/ProceduralGraphGeneration/binding_of_isaac.jpg";
+import deadCellsGraph from "@/assets/images/posts/ProceduralGraphGeneration/dead_cells_graph.png";
+import deadCellsSteamPage from "@/assets/images/posts/ProceduralGraphGeneration/dead_cells_steam_page.jpg";
+import deadCellsPrisonerQuarters from "@/assets/images/posts/ProceduralGraphGeneration/dead_cells_prisoner_quarters.png";
 
 export const simpleGraph = defineGraphPreset({
   title: "Graph",
@@ -540,7 +544,7 @@ In this game, you move from room to room. While the rooms themselves are pre-bui
 </div>
 <div>
 <ImageWithCaption 
-  src="/assets/images/posts/ProceduralGraphGeneration/binding_of_isaac.jpg" 
+  src={bindingOfIsaac} 
   alt="Screenshot of The Binding of Isaac showing a single room" 
   source="https://store.steampowered.com/app/113200/The_Binding_of_Isaac/?l=french"
   float="none" 
@@ -571,7 +575,7 @@ In procedural generation, this lets you separate:
 - **The rendering.** This is what the player actually experiences visually, audibly, or through gameplay.
 
 <ImageWithCaption 
-  src="/assets/images/posts/ProceduralGraphGeneration/dead_cells_graph.png" 
+  src={deadCellsGraph} 
   alt="Screenshot of Dead Cells showing a procedurally generated map." 
   caption="Here I've drawn a simple graph over the layout of the first level in Dead Cells. Each node represents a room, and each edge represents a corridor between rooms. On the right, you see only the graph, without the level's visual representation." 
   float="none" 
@@ -653,7 +657,7 @@ If you don't know the game, it's a roguelike with Metroidvania ambitions, where 
 </div>
 <div>
 <ImageWithCaption 
-  src="/assets/images/posts/ProceduralGraphGeneration/dead_cells_steam_page.jpg" 
+  src={deadCellsSteamPage} 
   alt="Screenshot of Dead Cells showing a procedurally generated map." 
   source="https://store.steampowered.com/app/588650/Dead_Cells/"
   float="none"
@@ -679,7 +683,7 @@ Now, let's put ourselves in the shoes of Motion Twin, the studio behind Dead Cel
 Now let's break down the structure of a Dead Cells level and create a Level Graph using the room types above.
 
 <ImageWithCaption 
-  src="/assets/images/posts/ProceduralGraphGeneration/dead_cells_prisoner_quarters.png" 
+  src={deadCellsPrisonerQuarters} 
   alt="A possible level graph for a level in Dead Cells for the biome Prisoner's Quarters." 
   caption="A possible level graph for a level in Dead Cells for the biome Prisoner's Quarters." 
   float="none"

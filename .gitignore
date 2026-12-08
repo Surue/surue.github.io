@@ -1,6 +1,7 @@
 node_modules
 dist
 .astro
+.cache
 npm-debug.log*
 
 # Created by https://www.toptal.com/developers/gitignore/api/sublimetext
