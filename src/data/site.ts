@@ -14,16 +14,16 @@ export const site = {
     role: 'Associate Lead Programmer',
     company: 'Old Skull Games',
     description:
-        'Portfolio, technical articles, and game development notes focused on Unity, tools, AI, procedural generation, and production practices.',
+        'Technical articles, courses, and game projects by Nicolas Schneider: procedural generation, game AI, engine programming, tools, and production practices.',
     tagline:
-        'A static site in migration from Jekyll to Astro, designed to become easier to navigate, easier to maintain, and easier to publish.',
+        'Game development courses and technical write-ups: procedural generation, Git, gameplay programming, and lessons from production.',
 };
 
 export const navigation: NavItem[] = [
     {
         href: '/',
         label: 'Home',
-        description: 'Overview, featured topics, and migration progress.',
+        description: 'Overview, latest articles, and featured projects.',
     },
     {
         href: '/projects/',

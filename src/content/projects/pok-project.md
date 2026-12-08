@@ -35,7 +35,7 @@ I learned a lot during the project, especially in C++ and in the following syste
 - Data-oriented programming and ECS
 - Resource management
 
-You can also read the article on the [particle system](/blog/particle-systems/). The multithreading article will be migrated in a later pass.
+You can also read the articles on the [particle system](/blog/particle-systems/) and on [multithreading](/blog/how-to-make-more-in-the-same-time/).
 
 # Lead Programmer with 15 members
 
