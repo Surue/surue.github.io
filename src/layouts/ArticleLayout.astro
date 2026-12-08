@@ -47,7 +47,15 @@ const fmt = (d: Date) =>
   });
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={thumbnail}
+  ogType="article"
+  publishedTime={date}
+  modifiedTime={updated}
+  tags={tags}
+>
   <article class="article-shell">
     <header class="article-hero card">
       {
