@@ -20,7 +20,7 @@ The Pok Project was a six-month school project where we built a **3D game engine
 
 # Result
 
-![Pok scene building](/assets/images/projects/pok_project/pok-building.gif)
+![Pok scene building](/assets/images/projects/pok_project/pok-building.webp)
 
 The engine and the required tools were successfully built. The game itself remained closer to an early prototype, but the project was still an excellent learning experience.
 

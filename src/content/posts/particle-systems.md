@@ -9,7 +9,7 @@ tags:
   - optimization
 languages:
   - cpp
-thumbnail: /assets/images/posts/2020_04_07_particle_system/particle_simple.gif
+thumbnail: /assets/images/posts/2020_04_07_particle_system/particle_simple.webp
 type: course
 series: POK Engine Journal
 series_order: 1
@@ -28,7 +28,7 @@ This post focuses mainly on the implementation of a particle system and the opti
 
 Particles are lightweight objects drawn on the screen with a texture. In video games they are often used to represent impacts, explosions, blood splashes, or other transient effects. A particle usually has a lifetime and a speed, while the particle system is responsible for spawning particles, keeping track of active instances, and defining how they are created and initialized in the world. More advanced systems also rely on particle emitters that define the shape and rules used to emit them.
 
-![Simple red particle](/assets/images/posts/2020_04_07_particle_system/particle_simple.gif)
+![Simple red particle](/assets/images/posts/2020_04_07_particle_system/particle_simple.webp)
 
 ### Needs of the game
 
@@ -151,7 +151,7 @@ The last optimization target is the GPU. GPUs are good at drawing the same objec
 
 One practical answer is GPU instancing. Since each particle only needs the same textured quad to be drawn many times, instancing lets the GPU render that repeated geometry much more efficiently.
 
-![Particles fountain](/assets/images/posts/2020_04_07_particle_system/particle_confetti.gif)
+![Particles fountain](/assets/images/posts/2020_04_07_particle_system/particle_confetti.webp)
 
 ## After thoughts
 

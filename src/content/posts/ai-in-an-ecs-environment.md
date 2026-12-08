@@ -8,7 +8,7 @@ tags:
   - ai
 languages:
   - cpp
-thumbnail: /assets/images/projects/nastrond/nastrond.gif
+thumbnail: /assets/images/projects/nastrond/nastrond.webp
 type: article
 level: advanced
 featured: false

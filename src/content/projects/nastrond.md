@@ -9,7 +9,7 @@ tags:
   - ai
 languages:
   - cpp
-thumbnail: /assets/images/projects/nastrond/nastrond.gif
+thumbnail: /assets/images/projects/nastrond/nastrond.webp
 github_repo: https://github.com/Toadsword/Nastrond/tree/develop
 featured: true
 draft: false
