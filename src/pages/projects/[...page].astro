@@ -73,7 +73,7 @@ const projects = page.data;
       <div class="feature-list">
         {
           highlightedProjects.map((project) => (
-            <a class="feature-list__item" href={`/projects/${project.slug}/`}>
+            <a class="feature-list__item" href={`/projects/${project.id}/`}>
               <strong>{project.data.title}</strong>
               <span>{project.data.role ?? project.data.type ?? "Project"}</span>
             </a>
@@ -98,7 +98,7 @@ const projects = page.data;
               <ContentCard
                 eyebrow="Project"
                 entry={project}
-                href={`/projects/${project.slug}/`}
+                href={`/projects/${project.id}/`}
               />
             ))}
           </div>

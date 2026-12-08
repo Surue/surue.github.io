@@ -9,14 +9,14 @@ export async function getStaticPaths() {
     );
 
     return languages.map((entry) => ({
-        params: { slug: entry.slug },
+        params: { slug: entry.id },
         props: { entry },
     }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const slug = entry.slug;
+const slug = entry.id;
 const posts = (await getCollection("posts"))
     .filter((item) => !item.data.draft && item.data.languages.includes(slug))
     .sort(
@@ -53,7 +53,7 @@ const projects = (await getCollection("projects"))
                     <ContentCard
                         eyebrow="Project"
                         entry={project}
-                        href={`/projects/${project.slug}/`}
+                        href={`/projects/${project.id}/`}
                     />
                 ))
             }
@@ -72,7 +72,7 @@ const projects = (await getCollection("projects"))
                         <ContentCard
                             eyebrow="Article"
                             entry={post}
-                            href={`/blog/${post.slug}/`}
+                            href={`/blog/${post.id}/`}
                         />
                     ))}
                 </div>

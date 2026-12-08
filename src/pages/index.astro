@@ -123,7 +123,7 @@ const changelogEntries = [
               <TagPill slug={tag} href={`/tags/${tag}/`} />
             ))}
           </div>
-          <a class="button-secondary" href={`/blog/${latestPost.slug}/`}>
+          <a class="button-secondary" href={`/blog/${latestPost.id}/`}>
             Continue reading
           </a>
         </aside>
@@ -203,7 +203,7 @@ const changelogEntries = [
           <ContentCard
             eyebrow={post.data.type === "course" ? "Course" : "Article"}
             entry={post}
-            href={`/blog/${post.slug}/`}
+            href={`/blog/${post.id}/`}
           />
         ))
       }
@@ -221,7 +221,7 @@ const changelogEntries = [
           <ContentCard
             eyebrow="Project"
             entry={project}
-            href={`/projects/${project.slug}/`}
+            href={`/projects/${project.id}/`}
           />
         ))
       }

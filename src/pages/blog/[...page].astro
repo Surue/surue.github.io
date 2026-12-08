@@ -57,7 +57,7 @@ const archivePosts = isFirstPage ? posts.slice(1) : posts;
               <TagPill slug={tag} href={`/tags/${tag}/`} />
             ))}
           </div>
-          <a class="button" href={`/blog/${featuredPost.slug}/`}>
+          <a class="button" href={`/blog/${featuredPost.id}/`}>
             Read featured article
           </a>
         </article>
@@ -97,7 +97,7 @@ const archivePosts = isFirstPage ? posts.slice(1) : posts;
               <ContentCard
                 eyebrow={post.data.type === "course" ? "Course" : "Article"}
                 entry={post}
-                href={`/blog/${post.slug}/`}
+                href={`/blog/${post.id}/`}
               />
             ))}
           </div>

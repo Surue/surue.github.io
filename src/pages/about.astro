@@ -15,7 +15,7 @@ import {
 
 const allProjects = await getCollection("projects");
 const highlightedProjects = highlightedProjectSlugs
-    .map((slug) => allProjects.find((entry) => entry.slug === slug))
+    .map((slug) => allProjects.find((entry) => entry.id === slug))
     .filter((project): project is CollectionEntry<"projects"> =>
         Boolean(project),
     );
@@ -119,7 +119,7 @@ const highlightedProjects = highlightedProjectSlugs
                             <ContentCard
                                 eyebrow="Project"
                                 entry={project}
-                                href={`/projects/${project.slug}/`}
+                                href={`/projects/${project.id}/`}
                             />
                         ))
                     }

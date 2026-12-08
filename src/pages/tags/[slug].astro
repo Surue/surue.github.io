@@ -63,7 +63,7 @@ const tag = tagMap[slug!] ?? {
                         <ContentCard
                             eyebrow="Project"
                             entry={project}
-                            href={`/projects/${project.slug}/`}
+                            href={`/projects/${project.id}/`}
                         />
                     ))}
                 </div>
@@ -87,7 +87,7 @@ const tag = tagMap[slug!] ?? {
                         <ContentCard
                             eyebrow="Article"
                             entry={post}
-                            href={`/blog/${post.slug}/`}
+                            href={`/blog/${post.id}/`}
                         />
                     ))}
                 </div>

@@ -16,10 +16,10 @@ const projects = (await getCollection("projects")).filter(
 const languageItems = languages
   .map((language) => {
     const postCount = posts.filter((post) =>
-      post.data.languages.includes(language.slug),
+      post.data.languages.includes(language.id),
     ).length;
     const projectCount = projects.filter((project) =>
-      project.data.languages.includes(language.slug),
+      project.data.languages.includes(language.id),
     ).length;
 
     return {
@@ -46,14 +46,14 @@ const languageItems = languages
         <article class="card">
           <p class="eyebrow">Language</p>
           <h3>
-            <a href={`/languages/${language.slug}/`}>{language.data.title}</a>
+            <a href={`/languages/${language.id}/`}>{language.data.title}</a>
           </h3>
           <p>{language.data.description}</p>
           <p class="content-card__meta">
             {total} linked entries ({postCount} articles, {projectCount}{" "}
             projects)
           </p>
-          <a class="button-secondary" href={`/languages/${language.slug}/`}>
+          <a class="button-secondary" href={`/languages/${language.id}/`}>
             Open
           </a>
         </article>
