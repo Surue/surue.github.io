@@ -4,6 +4,7 @@ import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import legacyRedirects from './integrations/legacy-redirects.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -38,5 +39,6 @@ export default defineConfig({
         mdx(),
         react(),
         sitemap(),
+        legacyRedirects(),
     ],
 });
