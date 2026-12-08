@@ -52,8 +52,6 @@ type CircleEdgeData = {
 
 function CircleShortestEdge({
   id,
-  source,
-  target,
   sourceX,
   sourceY,
   targetX,
