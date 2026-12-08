@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import ReactFlow, {
+import {
+  ReactFlow,
   BaseEdge,
   Background,
   Controls,
@@ -11,9 +12,9 @@ import ReactFlow, {
   type Edge,
   type Node,
   type NodeProps,
-} from "reactflow";
+} from "@xyflow/react";
 import type { GraphEdgeInput, GraphNodeInput, GraphStep } from "@/data/graph-types";
-import "reactflow/dist/style.css";
+import "@xyflow/react/style.css";
 
 type GraphDemoProps = {
   title?: string;
@@ -213,7 +214,9 @@ type ActiveHandlePositions = {
   targetPositions: Position[];
 };
 
-function BoxNode({ data }: NodeProps<{ label: string; activeHandlePositions?: ActiveHandlePositions }>) {
+type BoxNodeType = Node<{ label: string; activeHandlePositions?: ActiveHandlePositions }, "boxNode">;
+
+function BoxNode({ data }: NodeProps<BoxNodeType>) {
   const sourcePositions = new Set(data.activeHandlePositions?.sourcePositions ?? []);
   const targetPositions = new Set(data.activeHandlePositions?.targetPositions ?? []);
   const portStyle = {
@@ -567,6 +570,8 @@ export default function GraphDemo({
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           fitView
+          // v13 follows the page data-theme; keep the light base styles this demo was designed with.
+          forceColorMode="light"
           minZoom={0.65}
           maxZoom={1.3}
           panOnDrag={showViewportControls}

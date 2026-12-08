@@ -819,6 +819,15 @@
   overflow: hidden;
 }
 
+/*
+ * React Flow v13 renders each edge in its own auto-sized SVG inside a
+ * zero-width container: the global `svg { max-width: 100% }` reset would
+ * collapse them to 0px and hide every edge.
+ */
+.graph-demo__canvas .react-flow svg {
+  max-width: none;
+}
+
 .graph-demo__canvas .react-flow__node.graph-node--circle .react-flow__handle {
   display: none;
 }

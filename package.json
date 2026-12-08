@@ -23,8 +23,8 @@
     "@astrojs/react": "^7.1.9",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@xyflow/react": "^13.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "reactflow": "^11.11.4"
+    "react-dom": "^19.3.1"
   }
 }

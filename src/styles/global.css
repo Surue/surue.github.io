@@ -1,17 +1,16 @@
+/*
+ * Cascade layer order. Must stay the first statement of the first stylesheet:
+ * element-level resets sit below React Flow's `xyflow` layer, and all
+ * unlayered site styles (layout, components, prose) stay above it.
+ */
+@layer reset, base, xyflow;
+
 @import "./tokens.css";
 @import "./reset.css";
 @import "./base.css";
 @import "./layout.css";
 @import "./components.css";
 @import "./prose.css";
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    color-scheme: dark;
-}
 
 body {
     margin: 0;
@@ -30,9 +29,3 @@ a {
     color: inherit;
     text-decoration: none;
 }
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
