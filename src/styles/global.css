@@ -11,21 +11,3 @@
 @import "./layout.css";
 @import "./components.css";
 @import "./prose.css";
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at top right, rgba(104, 240, 183, 0.14), transparent 30%),
-        radial-gradient(circle at 20% 20%, rgba(123, 182, 255, 0.16), transparent 24%),
-        radial-gradient(circle at bottom left, rgba(242, 166, 90, 0.12), transparent 28%),
-        linear-gradient(180deg, #101722 0%, #091018 100%);
-    color: var(--text);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
