@@ -1,6 +1,10 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
+import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
     site: 'https://surue.github.io',
@@ -8,7 +12,28 @@ export default defineConfig({
     trailingSlash: 'always',
     // Astro 7 defaults to 'jsx', which drops whitespace between inline elements.
     compressHTML: true,
+    markdown: {
+        // Astro 7 defaults to the Sätteri processor; remark/rehype plugins
+        // (math, Expressive Code) need the unified pipeline.
+        processor: unified({
+            remarkPlugins: [remarkMath],
+            rehypePlugins: [rehypeKatex],
+        }),
+    },
     integrations: [
+        // Must come before mdx() so MDX code blocks are processed too.
+        expressiveCode({
+            themes: ['github-dark', 'github-light'],
+            // The site switches themes with <html data-theme="dark|light">.
+            useDarkModeMediaQuery: false,
+            themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
+            styleOverrides: {
+                borderRadius: '18px',
+                codeFontFamily: "'Cascadia Code', Consolas, 'Fira Code', monospace",
+                codeFontSize: '0.9rem',
+                codeLineHeight: '1.65',
+            },
+        }),
         mdx(),
         react(),
     ],
