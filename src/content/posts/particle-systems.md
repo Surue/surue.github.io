@@ -11,7 +11,7 @@ languages:
   - cpp
 thumbnail: ../../assets/images/posts/2020_04_07_particle_system/particle_simple.webp
 type: course
-series: POK Engine Journal
+series: pok-engine-journal
 series_order: 1
 level: intermediate
 featured: true

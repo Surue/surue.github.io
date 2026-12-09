@@ -10,7 +10,7 @@ languages:
   - cpp
 thumbnail: ../../assets/images/posts/2020-04-13-How-to-make-more-in-the-same-time/3_frames_threads.png
 type: course
-series: POK Engine Journal
+series: pok-engine-journal
 series_order: 2
 level: intermediate
 featured: true

@@ -10,8 +10,14 @@ languages: []
 thumbnail: ../../assets/images/projects/space_dwarf/space_dwarf.png
 type: course
 level: intermediate
-series: Procedural Generation and Graphs
+series: pcg-graphs
 series_order: 1
+objectives:
+  - Know the vocabulary of graphs - nodes, edges, cycles, trees, orientation and weights
+  - Read a level layout as a graph
+  - Recognise the graph rules behind the levels of Dead Cells
+prerequisites:
+  - No maths beyond high school
 featured: true
 draft: false
 ---
@@ -538,7 +544,7 @@ export const levelGraphBranching = defineGraphPreset({
 
 The initial problem is simple: pure randomness produces noise, not design. Take the example of The Binding of Isaac, an action/adventure game released in 2011.
 
-<Columns colummns={2} gap="1.5rem">
+<Columns columns={2} gap="1.5rem">
 <div>
 In this game, you move from room to room. While the rooms themselves are pre-built, their sequence is procedurally generated. Now imagine if the decision to have a second room after the first was purely random: you could end up stuck in the first room because there’s no exit. Taken to the extreme, randomness without design leads to rooms with no purpose, incoherent quests, or nonsensical dialogue. On the other hand, a game with strict design and rules will offer a very linear experience to the player.
 </div>
@@ -651,7 +657,7 @@ Dead Cells is an excellent example of these design rules applied to procedural g
 
 # Study Case: Applying Graphs to Procedural Generation in Dead Cells
 
-<Columns colummns={2} gap="1.5rem">
+<Columns columns={2} gap="1.5rem">
 <div>
 If you don't know the game, it's a roguelike with Metroidvania ambitions, where you explore a world with zones that unlock progressively. Each run feels unique thanks to procedural generation, but the levels are designed to ensure a coherent and engaging experience. Check it out on <a href="https://store.steampowered.com/app/588650/Dead_Cells/" target="_blank" rel="noopener noreferrer">Steam</a> if you haven't already.
 </div>

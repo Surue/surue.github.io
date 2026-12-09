@@ -9,7 +9,7 @@ tags:
 languages: []
 thumbnail: ../../assets/images/posts/2020-04-08-Post-mortem-how-to-survive-a-6-months-school-project/switch_game.png
 type: devlog
-series: POK Engine Journal
+series: pok-engine-journal
 series_order: 3
 level: beginner
 featured: true

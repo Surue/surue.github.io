@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
@@ -17,10 +17,32 @@ const posts = defineCollection({
         draft: z.boolean().default(false),
         // Editorial metadata
         type: z.enum(['article', 'course', 'note', 'devlog']).default('article'),
-        series: z.string().optional(),
+        // Id of an entry in src/content/series/
+        series: reference('series').optional(),
         series_order: z.number().int().optional(),
         level: z.enum(['beginner', 'intermediate', 'advanced']).optional(),
+        // Course metadata, shown at the top of the article
+        objectives: z.array(z.string()).default([]),
+        prerequisites: z.array(z.string()).default([]),
+        estimated_time: z.string().optional(),
         featured: z.boolean().default(false),
+    }),
+});
+
+const series = defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/series' }),
+    schema: ({ image }) => z.object({
+        title: z.string(),
+        description: z.string(),
+        level: z.enum(['beginner', 'intermediate', 'advanced']),
+        status: z.enum(['planned', 'in-progress', 'complete']),
+        // Sort key on /courses/ and the home page
+        order: z.number().int(),
+        objectives: z.array(z.string()).default([]),
+        prerequisites: z.array(z.string()).default([]),
+        tags: z.array(z.string()).default([]),
+        thumbnail: image().optional(),
+        draft: z.boolean().default(false),
     }),
 });
 
@@ -61,4 +83,5 @@ export const collections = {
     posts,
     projects,
     languages,
+    series,
 };
