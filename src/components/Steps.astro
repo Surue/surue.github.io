@@ -1,0 +1,60 @@
+---
+/**
+ * Numbered steps for tutorials. Wrap a markdown ordered list:
+ *   <Steps>
+ *   1. Create the project
+ *   2. Add the script
+ *   </Steps>
+ * Each item can hold paragraphs, code blocks and images (indent them).
+ */
+---
+
+<div class="steps">
+  <slot />
+</div>
+
+<style>
+  .steps :global(> ol) {
+    counter-reset: step;
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+  }
+
+  .steps :global(> ol > li) {
+    position: relative;
+    counter-increment: step;
+    margin: 0 0 0 1rem;
+    padding: 0 0 1.5rem 2rem;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .steps :global(> ol > li:last-child) {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .steps :global(> ol > li::before) {
+    content: counter(step);
+    position: absolute;
+    left: -1rem;
+    top: -0.125rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .steps :global(> ol > li > :first-child) {
+    margin-top: 0;
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

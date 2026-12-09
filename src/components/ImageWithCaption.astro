@@ -201,13 +201,13 @@ const { src, alt, caption, source, float = "none" } = Astro.props;
 
   /* Force caption color (override theme) */
   .image-with-caption figcaption {
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.85rem;
     line-height: 1.4;
     margin: 0;
 
     padding-left: 0.75rem;
-    border-left: 2px solid #666;
+    border-left: 2px solid var(--text-muted);
     text-align: left;
     font-style: italic;
   }

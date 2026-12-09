@@ -1,0 +1,43 @@
+---
+/** Collapsible answer, usually inside an <Exercise>. */
+interface Props {
+  summary?: string;
+}
+
+const { summary = "Show the solution" } = Astro.props;
+---
+
+<details class="solution">
+  <summary>{summary}</summary>
+  <div class="solution__body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .solution {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  .solution summary {
+    padding: 0.625rem 0.875rem;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .solution__body {
+    padding: 0 0.875rem 0.875rem;
+  }
+
+  .solution__body > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .solution__body > :global(:last-child) {
+    margin-bottom: 0;
+  }
+</style>

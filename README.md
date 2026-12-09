@@ -33,9 +33,10 @@ VS Code tasks for `dev` and `build` are available in `.vscode/tasks.json`.
 | Path | Content |
 |---|---|
 | `src/content/posts/` | Articles and course episodes (`.md` / `.mdx`) |
+| `src/content/series/` | Courses: one file per series (status, level, objectives) |
 | `src/content/projects/` | Project pages |
 | `src/content/languages/` | Programming language hub pages |
-| `src/content/config.ts` | Content collection schemas (frontmatter) |
+| `src/content.config.ts` | Content collection schemas (frontmatter) |
 | `src/components/` | Astro and React components, including MDX components |
 | `src/data/` | Site metadata, navigation, tags, graph presets |
 | `src/layouts/` | Base, article and project layouts |
@@ -43,12 +44,18 @@ VS Code tasks for `dev` and `build` are available in `.vscode/tasks.json`.
 | `src/styles/` | Design tokens and global styles |
 | `src/assets/images/` | Images (optimized at build time: WebP, responsive sizes) |
 | `public/` | Files served as-is (favicon, PDF) |
+| `plugins/` | Markdown plugins (content headings are demoted one level) |
+| `docs/editorial/` | Writing guides, including the [MDX components](docs/editorial/components.md) |
 
 ## Writing an article
 
 1. Create `src/content/posts/<slug>.md` (or `.mdx` to use components).
-2. Fill the frontmatter defined in `src/content/config.ts` (`title`, `date`, `tags`,
-   `type`, optional `series` / `series_order` / `level`). Keep `draft: true` until ready.
+2. Fill the frontmatter defined in `src/content.config.ts` (`title`, `date`, `tags`,
+   `type`, optional `level`). Keep `draft: true` until ready.
+   For a course episode, also set `series` (id of a file in `src/content/series/`),
+   `series_order`, `objectives` and `prerequisites`. Draft episodes appear as
+   "coming soon" on the course page, without a link.
+   Start sections with `#`: the layout renders the title as the page's `<h1>`.
 3. Put images in `src/assets/images/posts/<slug>/` and reference them with a relative
    path, e.g. `thumbnail: ../../assets/images/posts/<slug>/cover.png` and
    `![Alt text](../../assets/images/posts/<slug>/figure.png)`. In MDX components,

@@ -1,0 +1,71 @@
+---
+/**
+ * Captioned video. Use a file from public/ (e.g. /videos/demo.mp4) or a
+ * YouTube id. Animated clips under ~5 s are better as animated WebP images.
+ *   <Video src="/videos/demo.mp4" caption="..." />
+ *   <Video youtube="dQw4w9WgXcQ" title="..." caption="..." />
+ */
+interface Props {
+  src?: string;
+  youtube?: string;
+  /** Accessible title (required for YouTube embeds). */
+  title?: string;
+  caption?: string;
+  poster?: string;
+  /** Looping silent clip that plays automatically. */
+  loop?: boolean;
+}
+
+const { src, youtube, title = "Video", caption, poster, loop = false } = Astro.props;
+---
+
+<figure class="video">
+  {
+    youtube ? (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${youtube}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      />
+    ) : (
+      <video
+        src={src}
+        poster={poster}
+        controls={!loop}
+        autoplay={loop}
+        loop={loop}
+        muted={loop}
+        playsinline
+        preload="metadata"
+        aria-label={title}
+      />
+    )
+  }
+  {caption ? <figcaption>{caption}</figcaption> : null}
+</figure>
+
+<style>
+  .video {
+    margin: 1rem 0;
+  }
+
+  .video iframe,
+  .video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #000;
+  }
+
+  .video figcaption {
+    margin-top: 0.625rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>
