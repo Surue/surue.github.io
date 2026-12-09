@@ -26,6 +26,18 @@
   --accent-warm:   #e8a24a;
   --accent-cool:   #6aaff0;
 
+  /* ── Flat surfaces (header, cards, rails) ──────────────────── */
+  --header-bg:  #0e141c;
+  --surface:    #111925;
+  --surface-2:  #172131;
+  --border:     #1d2a3a;
+  --border-strong: #2a3a4f;
+  --text-2:     #a9bfd3;
+  --prose-text: #cfdcea;
+  --on-accent:  #081018;
+  --note-bg:    #10211c;
+  --note-border:#1f4a3a;
+
   /* ── Borders & shadows ─────────────────────────────────────── */
   --panel-border: rgba(104, 165, 210, 0.15);
   --shadow:       0 20px 70px rgba(0, 4, 14, 0.55);
@@ -39,8 +51,9 @@
   --body-to:       #09101a;
 
   /* ── Typography ────────────────────────────────────────────── */
-  --font-sans: "Segoe UI", "Inter", "Aptos", system-ui, sans-serif;
-  --font-mono: "Cascadia Code", "Consolas", "Fira Code", monospace;
+  --font-sans:    "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono Variable", "Cascadia Code", "Consolas", monospace;
 
   /* ── Spacing scale ─────────────────────────────────────────── */
   --sp-1:  0.25rem;
@@ -61,9 +74,9 @@
   --radius-pill: 999px;
 
   /* ── Layout ────────────────────────────────────────────────── */
-  --content-width: 1120px;
-  --sidebar-width: 320px;
-  --prose-width:   90ch;
+  --content-width: 1200px;
+  --wide-width:    1360px;
+  --prose-width:   70ch;
 }
 
 /* ── Light theme ────────────────────────────────────────────────── */
@@ -79,10 +92,21 @@
   --text-muted: #4e6478;
   --text-soft:  #7b93a8;
 
-  --accent:        #0c8f64;
-  --accent-strong: #096b4a;
-  --accent-warm:   #9b5c14;
+  --accent:        #077650;
+  --accent-strong: #055a3d;
+  --accent-warm:   #8f5410;
   --accent-cool:   #1e68b5;
+
+  --header-bg:  #ffffff;
+  --surface:    #ffffff;
+  --surface-2:  #e6ecf4;
+  --border:     #d5dee9;
+  --border-strong: #b9c7d8;
+  --text-2:     #3d5266;
+  --prose-text: #1f2d3c;
+  --on-accent:  #ffffff;
+  --note-bg:    #e7f5ef;
+  --note-border:#a6d9c3;
 
   --panel-border: rgba(28, 45, 65, 0.16);
   --shadow:       0 4px 28px rgba(28, 45, 65, 0.13);

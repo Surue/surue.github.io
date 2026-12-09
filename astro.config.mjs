@@ -8,6 +8,7 @@ import pagefind from 'astro-pagefind';
 import legacyRedirects from './integrations/legacy-redirects.mjs';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeShiftHeadings from './plugins/rehype-shift-headings.mjs';
 
 export default defineConfig({
     site: 'https://surue.github.io',
@@ -28,7 +29,7 @@ export default defineConfig({
         // (math, Expressive Code) need the unified pipeline.
         processor: unified({
             remarkPlugins: [remarkMath],
-            rehypePlugins: [rehypeKatex],
+            rehypePlugins: [rehypeShiftHeadings, rehypeKatex],
         }),
     },
     integrations: [
@@ -40,7 +41,7 @@ export default defineConfig({
             themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
             styleOverrides: {
                 borderRadius: '18px',
-                codeFontFamily: "'Cascadia Code', Consolas, 'Fira Code', monospace",
+                codeFontFamily: "'JetBrains Mono Variable', 'Cascadia Code', Consolas, monospace",
                 codeFontSize: '0.9rem',
                 codeLineHeight: '1.65',
             },

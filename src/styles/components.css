@@ -109,7 +109,6 @@
 .button-secondary:hover,
 .button:hover,
 .chip:hover,
-.shell-sidebar__socials a:hover,
 .about-toc a:hover {
   transform: translateY(-1px);
 }
@@ -582,17 +581,7 @@
   letter-spacing: 0.01em;
 }
 
-/* ── Article layout shell ───────────────────────────────────────── */
-.article-shell {
-  display: grid;
-  gap: 2rem;
-}
-
-.article-hero {
-  display: grid;
-  gap: 1.25rem;
-  max-width: var(--prose-width);
-}
+/* ── Project page article blocks ───────────────────────────────────────── */
 
 .article-title {
   font-size: clamp(1.9rem, 3.5vw, 3rem);
@@ -601,77 +590,12 @@
   max-width: 22ch;
 }
 
-.article-byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  color: var(--text-soft);
-  font-size: 0.92rem;
-}
-
-.article-byline time {
-  color: var(--text-soft);
-}
-
-.byline-sep {
-  opacity: 0.4;
-  user-select: none;
-}
-
-.article-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--panel-border);
-  background: var(--bg-soft);
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.article-badge--level-beginner {
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  color: var(--accent);
-}
-
-.article-badge--level-intermediate {
-  border-color: color-mix(in srgb, var(--accent-cool) 35%, transparent);
-  background: color-mix(in srgb, var(--accent-cool) 8%, transparent);
-  color: var(--accent-cool);
-}
-
-.article-badge--level-advanced {
-  border-color: color-mix(in srgb, var(--accent-warm) 35%, transparent);
-  background: color-mix(in srgb, var(--accent-warm) 8%, transparent);
-  color: var(--accent-warm);
-}
-
 .article-thumbnail {
   width: 100%;
   max-height: 420px;
   object-fit: cover;
   border-radius: var(--radius-md);
   border: 1px solid var(--panel-border);
-}
-
-.article-series-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--accent-cool) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-cool) 28%, transparent);
-  color: var(--accent-cool);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .article-body {
@@ -752,31 +676,6 @@
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--accent);
-}
-
-/* ── Theme toggle ───────────────────────────────────────────────── */
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-pill);
-  background: var(--bg-hover);
-  color: var(--text-soft);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  color: var(--text);
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 /* ── Graph demo (article MDX) ─────────────────────────────────── */

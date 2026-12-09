@@ -1,5 +1,9 @@
 ---
-import Sidebar from "@/components/Sidebar.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "@/styles/global.css";
 import { site } from "@/data/site";
 
@@ -13,6 +17,10 @@ type Props = {
   publishedTime?: Date;
   modifiedTime?: Date;
   tags?: string[];
+  /** Nav href to mark as current (e.g. "/courses/" for a series episode). */
+  section?: string;
+  /** Wider main column, for pages with side rails. */
+  wide?: boolean;
 };
 
 const {
@@ -23,6 +31,8 @@ const {
   publishedTime,
   modifiedTime,
   tags = [],
+  section,
+  wide = false,
 } = Astro.props;
 const pageTitle = title === site.title ? title : `${title} | ${site.title}`;
 const currentPath = Astro.url.pathname;
@@ -96,13 +106,13 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
     </script>
   </head>
   <body>
-    <div class="shell">
-      <Sidebar currentPath={currentPath} />
-      <div class="shell-main">
-        <main>
-          <slot />
-        </main>
-      </div>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader currentPath={currentPath} section={section}>
+      <slot name="header" />
+    </SiteHeader>
+    <main id="main" class:list={["site-main", { "site-main--wide": wide }]}>
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>

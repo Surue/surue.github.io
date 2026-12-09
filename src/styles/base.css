@@ -19,11 +19,7 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background:
-      radial-gradient(circle at top right,   var(--body-accent-a), transparent 30%),
-      radial-gradient(circle at 20% 20%,     var(--body-accent-b), transparent 24%),
-      radial-gradient(circle at bottom left, var(--body-accent-c), transparent 28%),
-      linear-gradient(180deg, var(--body-from) 0%, var(--body-to) 100%);
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
     line-height: 1.6;

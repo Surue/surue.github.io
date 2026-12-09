@@ -1,16 +1,34 @@
 ---
-// ThemeToggle — pill button in the sidebar for switching dark ↔ light.
+// Icon button that switches dark ↔ light.
 // The init script lives in BaseLayout <head> to prevent FOUC.
-// This component script handles the interactive toggle only.
 ---
 
-<button
-  class="theme-toggle"
-  id="theme-toggle-btn"
-  aria-label="Toggle light/dark theme"
->
-  <span aria-hidden="true">◐</span>
-  <span id="theme-toggle-label">Light mode</span>
+<button class="icon-button theme-toggle" type="button" id="theme-toggle-btn">
+  <svg
+    class="theme-toggle__moon"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
+    ></path></svg
+  >
+  <svg
+    class="theme-toggle__sun"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+    ><circle cx="12" cy="12" r="4"></circle><path
+      d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+    ></path></svg
+  >
+  <span class="sr-only" id="theme-toggle-label">Switch to light theme</span>
 </button>
 
 <script>
@@ -21,7 +39,9 @@
   function syncLabel() {
     if (!label) return;
     label.textContent =
-      html.getAttribute("data-theme") === "light" ? "Dark mode" : "Light mode";
+      html.getAttribute("data-theme") === "light"
+        ? "Switch to dark theme"
+        : "Switch to light theme";
   }
 
   syncLabel();

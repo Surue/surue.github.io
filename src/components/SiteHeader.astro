@@ -1,0 +1,83 @@
+---
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { navigation, site } from "@/data/site";
+
+type Props = {
+  currentPath: string;
+  /** Nav href to mark as current, when the URL alone is not enough. */
+  section?: string;
+};
+
+const { currentPath, section } = Astro.props;
+
+const isActive = (href: string) =>
+  section ? section === href : currentPath.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__monogram" aria-hidden="true">NS</span>
+      <span class="site-header__name">{site.title}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {
+        navigation.map((item) => (
+          <a
+            class="site-nav__link"
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <a
+        class="site-search"
+        href="/search/"
+        aria-label="Search"
+        aria-keyshortcuts="Control+K"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          ><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"
+          ></path></svg
+        >
+        <span class="site-search__label">Search</span>
+        <kbd class="site-search__kbd">Ctrl K</kbd>
+      </a>
+      <ThemeToggle />
+    </div>
+  </div>
+  <slot />
+</header>
+
+<script>
+  // Ctrl+K / Cmd+K / "/" open the search page.
+  document.addEventListener("keydown", (event) => {
+    const target = event.target as HTMLElement | null;
+    const typing =
+      target?.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
+    const shortcut =
+      ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") ||
+      (!typing && event.key === "/");
+    if (!shortcut) return;
+    event.preventDefault();
+    if (location.pathname !== "/search/") {
+      location.href = "/search/";
+    } else {
+      document.querySelector<HTMLInputElement>(".search-page input")?.focus();
+    }
+  });
+</script>

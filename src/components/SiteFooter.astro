@@ -1,0 +1,23 @@
+---
+import { site, socialLinks } from "@/data/site";
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p>{site.title} · Game programming courses and notes</p>
+    <nav class="site-footer__links" aria-label="Elsewhere">
+      {
+        socialLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+</footer>

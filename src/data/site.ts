@@ -21,24 +21,19 @@ export const site = {
 
 export const navigation: NavItem[] = [
     {
-        href: '/',
-        label: 'Home',
-        description: 'Overview, latest articles, and featured projects.',
+        href: '/courses/',
+        label: 'Courses',
+        description: 'Series of episodes that teach one topic from start to finish.',
+    },
+    {
+        href: '/blog/',
+        label: 'Articles',
+        description: 'Courses, articles, devlogs and notes, newest first.',
     },
     {
         href: '/projects/',
         label: 'Projects',
-        description: 'Game, tools, and engine projects grouped for easier scanning.',
-    },
-    {
-        href: '/blog/',
-        label: 'Blog',
-        description: 'Articles, tutorials, and technical write-ups.',
-    },
-    {
-        href: '/search/',
-        label: 'Search',
-        description: 'Full-text search across articles and projects.',
+        description: 'Game, tools, and engine projects.',
     },
     {
         href: '/about/',
@@ -60,13 +55,4 @@ export const socialLinks: SocialLink[] = [
         href: 'mailto:nschneider@oldskullgames.com',
         label: 'Email',
     },
-];
-
-export const featuredTopics = [
-    'Unity tooling',
-    'Procedural generation',
-    'Game AI',
-    'Engine programming',
-    'Production workflows',
-    'Technical teaching',
 ];
