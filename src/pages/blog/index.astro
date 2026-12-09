@@ -1,0 +1,104 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PostList from "@/components/PostList.astro";
+import { tagMap } from "@/data/tags";
+import { typeLabels } from "@/utils/series";
+
+const posts = (await getCollection("posts"))
+  .filter((entry) => !entry.data.draft)
+  .sort((left, right) => right.data.date.getTime() - left.data.date.getTime());
+
+const types = (Object.keys(typeLabels) as (keyof typeof typeLabels)[])
+  .map((type) => ({
+    type,
+    count: posts.filter((post) => post.data.type === type).length,
+  }))
+  .filter(({ count }) => count > 0);
+
+const topics = [...new Set(posts.flatMap((post) => post.data.tags))];
+---
+
+<BaseLayout
+  title="Articles"
+  description="Courses, articles, devlogs and notes on procedural generation, engine work, AI, tools, and production lessons."
+>
+  <header class="page-head">
+    <p class="kicker">Articles</p>
+    <h1 class="page-head__title">Everything published, newest first</h1>
+    <p class="page-head__lede">
+      Course episodes, stand-alone articles, devlogs and short notes. Looking
+      for a structured path? <a href="/courses/">Start with a course</a>.
+    </p>
+  </header>
+
+  <div class="blog-layout">
+    <div>
+      <div class="filter-bar" role="group" aria-label="Filter by type" hidden>
+        <button type="button" class="filter-chip" aria-pressed="true" data-filter="all"
+          >All <span>{posts.length}</span></button
+        >
+        {
+          types.map(({ type, count }) => (
+            <button
+              type="button"
+              class="filter-chip"
+              aria-pressed="false"
+              data-filter={type}
+            >
+              {typeLabels[type]} <span>{count}</span>
+            </button>
+          ))
+        }
+      </div>
+      <PostList posts={posts} />
+    </div>
+
+    <aside class="side-card">
+      <h2 class="side-card__title">Browse by topic</h2>
+      <div class="pill-row">
+        {
+          topics.map((tag) => (
+            <a class="pill pill--link" href={`/tags/${tag}/`}>
+              {tagMap[tag]?.label ?? tag}
+            </a>
+          ))
+        }
+      </div>
+      <a class="side-card__link" href="/rss.xml">Subscribe via RSS</a>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".filter-bar");
+  const items = document.querySelectorAll<HTMLElement>(".post-list__item");
+  const apply = (filter: string) => {
+    bar
+      ?.querySelectorAll<HTMLElement>("[data-filter]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.filter === filter)),
+      );
+    items.forEach((item) => {
+      item.hidden = filter !== "all" && item.dataset.type !== filter;
+    });
+  };
+  if (bar) {
+    bar.hidden = false;
+    const initial = new URLSearchParams(location.search).get("type");
+    if (initial && bar.querySelector(`[data-filter="${CSS.escape(initial)}"]`)) {
+      apply(initial);
+    }
+    bar.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>(
+        "[data-filter]",
+      );
+      if (!button?.dataset.filter) return;
+      apply(button.dataset.filter);
+      const url = new URL(location.href);
+      if (button.dataset.filter === "all") url.searchParams.delete("type");
+      else url.searchParams.set("type", button.dataset.filter);
+      history.replaceState(null, "", url);
+    });
+  }
+</script>

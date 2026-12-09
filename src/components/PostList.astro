@@ -1,0 +1,49 @@
+---
+import { getEntry } from "astro:content";
+import { formatDate, typeLabels, type PostEntry } from "@/utils/series";
+
+type Props = {
+  posts: PostEntry[];
+};
+
+const { posts } = Astro.props;
+
+const rows = await Promise.all(
+  posts.map(async (post) => {
+    const series = post.data.series
+      ? await getEntry(post.data.series)
+      : undefined;
+    const meta = [
+      typeLabels[post.data.type],
+      series
+        ? `${series.data.title}${post.data.series_order != null ? `, ep. ${post.data.series_order}` : ""}`
+        : undefined,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    return { post, meta };
+  }),
+);
+---
+
+<ul class="post-list">
+  {
+    rows.map(({ post, meta }) => (
+      <li
+        class="post-list__item"
+        data-type={post.data.type}
+        data-tags={post.data.tags.join(" ")}
+      >
+        <a href={`/blog/${post.id}/`}>
+          <time class="post-list__date" datetime={post.data.date.toISOString()}>
+            {formatDate(post.data.date)}
+          </time>
+          <span class="post-list__text">
+            <span class="post-list__title">{post.data.title}</span>
+            <span class="post-list__meta">{meta}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

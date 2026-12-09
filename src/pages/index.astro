@@ -1,245 +1,155 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import { responsiveWidths } from "@/utils/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ContentCard from "@/components/ContentCard.astro";
-import TagPill from "@/components/TagPill.astro";
-import { featuredTopics, site, socialLinks } from "@/data/site";
-import { getCollection } from "astro:content";
+import SeriesCard from "@/components/SeriesCard.astro";
+import PostList from "@/components/PostList.astro";
+import { site } from "@/data/site";
+import { tagMap } from "@/data/tags";
+import { getAllSeries } from "@/utils/series";
 
 const allPosts = (await getCollection("posts"))
   .filter((entry) => !entry.data.draft)
   .sort((left, right) => right.data.date.getTime() - left.data.date.getTime());
 
-const featuredPosts = allPosts
-  .filter((entry) => entry.data.featured)
-  .slice(0, 3);
+const allSeries = await getAllSeries();
 
-const latestPosts = (featuredPosts.length > 0 ? featuredPosts : allPosts).slice(
-  0,
-  3,
+// "Continue the series": newest episode of the first series still in progress.
+const current = allSeries.find(
+  (item) => item.series.data.status === "in-progress" && item.episodes.length > 0,
 );
+const currentEpisode = current?.episodes.at(-1);
 
-const allProjects = (await getCollection("projects"))
+const topics = [...new Set(allPosts.flatMap((post) => post.data.tags))];
+
+const projects = (await getCollection("projects"))
   .filter((entry) => !entry.data.draft)
   .sort(
     (left, right) =>
+      Number(right.data.featured) - Number(left.data.featured) ||
       (right.data.last_update?.getTime() ?? 0) -
-      (left.data.last_update?.getTime() ?? 0),
-  );
-
-const featuredProjects = allProjects
-  .filter((entry) => entry.data.featured)
+        (left.data.last_update?.getTime() ?? 0),
+  )
   .slice(0, 3);
-
-const latestProjects = (
-  featuredProjects.length > 0 ? featuredProjects : allProjects
-).slice(0, 3);
-
-const latestPost = allPosts[0];
-const coursePosts = allPosts.filter((entry) => entry.data.type === "course");
-const devlogPosts = allPosts.filter(
-  (entry) => entry.data.type === "devlog" || entry.data.type === "note",
-);
-const totalPosts = allPosts.length;
-const totalProjects = allProjects.length;
-const totalTags = new Set([
-  ...allPosts.flatMap((entry) => entry.data.tags),
-  ...allProjects.flatMap((entry) => entry.data.tags),
-]).size;
-
-const changelogEntries = [
-  {
-    title: "Add new article on procedural generation with graph theory",
-    version: "v2026.04.1f1",
-    date: "2026-04-04",
-  },
-  {
-    title: "Add Bob2 as a project entry",
-    version: "v2026.04.0f1",
-    date: "2026-04-04",
-  },
-  {
-    title: "Update Overall Layout",
-    version: "v2026.03.1f1",
-    date: "2026-03-27",
-  },
-  {
-    title: "Transition from Jekyll to Astro",
-    version: "v2026.03.0f1",
-    date: "2026-03-27",
-  },
-];
 ---
 
 <BaseLayout title={site.title} description={site.tagline}>
-  <section class="hero hero--editorial">
-    <div class="hero-panel hero-copy hero-copy--feature">
-      <p class="eyebrow">Game dev knowledge base</p>
-      <h1 class="display-title">
-        Patch notes for code, tools, and production reality.
+  <section class="home-hero">
+    <div class="home-hero__copy">
+      <p class="kicker">Game programming, taught from production</p>
+      <h1 class="home-hero__title">
+        Courses and deep dives for game programmers.
       </h1>
-      <p class="lede lede--wide">
-        Articles and courses now sit at the center of the site. The goal is
-        simple: make technical reading durable, searchable, and pleasant enough
-        to survive long sessions without eye fatigue.
+      <p class="home-hero__lede">
+        Procedural generation, Git, gameplay systems and lessons from shipped
+        games. Written by {site.title}, {site.role} at {site.company}.
       </p>
-      <div class="chip-row">
-        {featuredTopics.map((topic) => <span class="chip">{topic}</span>)}
-      </div>
       <div class="cta-row">
-        <a class="button" href="/projects/">Browse projects</a>
-        <a class="button-secondary" href="/blog/">Read articles</a>
-      </div>
-      <div class="hero-stats hero-stats--wide">
-        <div class="metric metric--accent">
-          <strong>{totalPosts}</strong>
-          <span>published editorial entries</span>
-        </div>
-        <div class="metric">
-          <strong>{totalProjects}</strong>
-          <span>projects documented with context</span>
-        </div>
-        <div class="metric">
-          <strong>{totalTags}</strong>
-          <span>topics to branch your reading path</span>
-        </div>
+        <a class="btn btn--primary" href="/courses/">Browse courses</a>
+        <a class="btn" href="/blog/">Latest articles</a>
       </div>
     </div>
 
     {
-      latestPost ? (
-        <aside class="hero-panel feature-panel">
-          <p class="eyebrow">Now loading</p>
-          {latestPost.data.thumbnail ? (
+      current && currentEpisode ? (
+        <a class="continue-card" href={`/blog/${currentEpisode.id}/`}>
+          <span class="continue-card__label">Continue the series</span>
+          {currentEpisode.data.thumbnail ? (
             <Image
-              class="feature-panel__image"
-              src={latestPost.data.thumbnail}
-              alt={latestPost.data.title}
-              widths={responsiveWidths(latestPost.data.thumbnail, [480, 800, 1200])}
-              sizes="(max-width: 900px) 100vw, 600px"
+              class="continue-card__image"
+              src={currentEpisode.data.thumbnail}
+              alt=""
+              widths={responsiveWidths(currentEpisode.data.thumbnail, [480, 800])}
+              sizes="(max-width: 900px) 100vw, 420px"
+              loading="eager"
             />
           ) : null}
-          <h2>{latestPost.data.title}</h2>
-          <p>{latestPost.data.description ?? latestPost.data.excerpt}</p>
-          <div class="tag-row">
-            {latestPost.data.tags.map((tag) => (
-              <TagPill slug={tag} href={`/tags/${tag}/`} />
-            ))}
-          </div>
-          <a class="button-secondary" href={`/blog/${latestPost.id}/`}>
-            Continue reading
-          </a>
-        </aside>
+          <span class="continue-card__series">
+            {current.series.data.title} · Episode{" "}
+            {currentEpisode.data.series_order}
+          </span>
+          <span class="continue-card__title">{currentEpisode.data.title}</span>
+          <span class="progress" aria-hidden="true">
+            <span
+              class="progress__bar"
+              style={`width: ${Math.round(current.progress * 100)}%`}
+            />
+          </span>
+          <span class="continue-card__count">
+            {current.episodes.length} of{" "}
+            {current.episodes.length + current.upcoming.length} episodes
+            published
+          </span>
+        </a>
       ) : null
     }
   </section>
 
-  <section class="terminal-banner card">
-    <p class="eyebrow">Build output</p>
-    <pre>{`$ npm run build
-✓ articles loaded     : ${totalPosts}
-✓ projects indexed    : ${totalProjects}
-✓ topic hubs compiled : ${totalTags}
-✓ status              : stable (no rage quit detected)`}</pre>
+  <section class="home-section">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Courses</p>
+        <h2 class="section-head__title">Learn a topic from start to finish</h2>
+      </div>
+      <a class="section-head__link" href="/courses/">All courses →</a>
+    </div>
+    <div class="series-grid">
+      {allSeries.map((item) => <SeriesCard item={item} />)}
+    </div>
   </section>
 
-  <section class="split-grid">
-    <article class="split-panel split-panel--soft">
-      <p class="eyebrow">Reader paths</p>
-      <h2 class="section-title">
-        Pick your run before diving into the archive
-      </h2>
-      <div class="path-grid">
-        <article class="path-card card">
-          <p class="eyebrow">Learning mode</p>
-          <h3>Courses and structured write-ups</h3>
-          <p class="path-card__meta">
-            {coursePosts.length} entries marked as course format.
-          </p>
-          <a class="button-secondary" href="/blog/">Open course path</a>
-        </article>
-        <article class="path-card card">
-          <p class="eyebrow">Quick updates</p>
-          <h3>Devlogs and concise notes</h3>
-          <p class="path-card__meta">
-            {devlogPosts.length} entries optimized for fast reads.
-          </p>
-          <a class="button-secondary" href="/blog/">Open devlogs</a>
-        </article>
-        <article class="path-card card">
-          <p class="eyebrow">Production context</p>
-          <h3>Projects linked to real constraints</h3>
-          <p class="path-card__meta">
-            Browse implementation choices from shipped and prototype work.
-          </p>
-          <a class="button-secondary" href="/projects/">Open project index</a>
-        </article>
-      </div>
-    </article>
-
-    <article class="split-panel split-panel--accent">
-      <p class="eyebrow">Patch notes</p>
-      <h2 class="section-title">Current build highlights</h2>
-      <ul class="changelog-list">
+  <section class="home-section home-split">
+    <div class="home-split__main">
+      <p class="kicker">Latest writing</p>
+      <h2 class="section-head__title">Articles and devlogs</h2>
+      <PostList posts={allPosts.slice(0, 5)} />
+      <a class="section-head__link" href="/blog/">All articles →</a>
+    </div>
+    <aside class="side-card">
+      <h2 class="side-card__title">Browse by topic</h2>
+      <div class="pill-row">
         {
-          changelogEntries.map((entry) => (
-            <li>
-              <strong>{entry.title}</strong>
-              <span class="changelog-meta">
-                Updated · {entry.version} · {entry.date}
-              </span>
-            </li>
+          topics.map((tag) => (
+            <a class="pill pill--link" href={`/tags/${tag}/`}>
+              {tagMap[tag]?.label ?? tag}
+            </a>
           ))
         }
-      </ul>
-    </article>
+      </div>
+      <a class="side-card__link" href="/rss.xml">Subscribe via RSS</a>
+    </aside>
   </section>
 
-  <section class="group-stack">
-    <div class="group-header">
-      <p class="eyebrow">Recent writing</p>
-      <h2 class="section-title">Latest published entries</h2>
+  <section class="home-section">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Selected work</p>
+        <h2 class="section-head__title">Projects behind the lessons</h2>
+      </div>
+      <a class="section-head__link" href="/projects/">All projects →</a>
     </div>
-    <div class="content-grid">
+    <div class="project-grid">
       {
-        latestPosts.map((post) => (
-          <ContentCard
-            eyebrow={post.data.type === "course" ? "Course" : "Article"}
-            entry={post}
-            href={`/blog/${post.id}/`}
-          />
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="group-stack">
-    <div class="group-header">
-      <p class="eyebrow">Selected work</p>
-      <h2 class="section-title">Projects across school and production</h2>
-    </div>
-    <div class="content-grid">
-      {
-        latestProjects.map((project) => (
-          <ContentCard
-            eyebrow="Project"
-            entry={project}
-            href={`/projects/${project.id}/`}
-          />
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="card card--contact">
-    <p class="eyebrow">Contact</p>
-    <h2 class="section-title">Primary links</h2>
-    <div class="chip-row">
-      {
-        socialLinks.map((link) => (
-          <a class="chip" href={link.href} target="_blank" rel="noreferrer">
-            {link.label}
+        projects.map((project) => (
+          <a class="project-tile" href={`/projects/${project.id}/`}>
+            {project.data.thumbnail ? (
+              <Image
+                class="project-tile__image"
+                src={project.data.thumbnail}
+                alt=""
+                widths={responsiveWidths(project.data.thumbnail, [400, 800])}
+                sizes="(max-width: 700px) 100vw, 380px"
+              />
+            ) : (
+              <span class="project-tile__image" />
+            )}
+            <span class="project-tile__title">{project.data.title}</span>
+            <span class="project-tile__meta">
+              {[project.data.role, project.data.company]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
           </a>
         ))
       }

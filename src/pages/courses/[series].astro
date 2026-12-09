@@ -1,0 +1,160 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { responsiveWidths } from "@/utils/images";
+import {
+  formatDate,
+  getAllSeries,
+  levelLabels,
+  statusLabels,
+  type SeriesWithEpisodes,
+} from "@/utils/series";
+
+export async function getStaticPaths() {
+  return (await getAllSeries()).map((item) => ({
+    params: { series: item.series.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props as { item: SeriesWithEpisodes };
+const { series, episodes, upcoming, progress } = item;
+const total = episodes.length + upcoming.length;
+const first = episodes[0];
+---
+
+<BaseLayout
+  title={series.data.title}
+  description={series.data.description}
+  section="/courses/"
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/courses/">Courses</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{series.data.title}</span>
+  </nav>
+
+  <div class="series-layout">
+    <div class="series-layout__main">
+      <header class="page-head">
+        <p class="series-meta">
+          <span class={`status status--${series.data.status}`}
+            >{statusLabels[series.data.status]}</span
+          >
+          <span class="pill">{levelLabels[series.data.level]}</span>
+        </p>
+        <h1 class="page-head__title">{series.data.title}</h1>
+        <p class="page-head__lede">{series.data.description}</p>
+      </header>
+
+      {
+        series.data.objectives.length > 0 ||
+        series.data.prerequisites.length > 0 ? (
+          <div class="info-boxes">
+            {series.data.objectives.length > 0 ? (
+              <section class="info-box info-box--objectives">
+                <h2>What you will learn</h2>
+                <ul>
+                  {series.data.objectives.map((objective) => (
+                    <li>{objective}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+            {series.data.prerequisites.length > 0 ? (
+              <section class="info-box info-box--prerequisites">
+                <h2>Before you start</h2>
+                <ul>
+                  {series.data.prerequisites.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+        ) : null
+      }
+
+      <section class="episodes" aria-labelledby="episodes-title">
+        <h2 id="episodes-title" class="episodes__title">Episodes</h2>
+        {
+          total === 0 ? (
+            <p class="empty-note">
+              This course is being planned. Episodes will appear here as they
+              are published.
+            </p>
+          ) : (
+            <ol class="episode-list">
+              {episodes.map((episode) => (
+                <li>
+                  <a class="episode" href={`/blog/${episode.id}/`}>
+                    <span class="episode__number">
+                      {String(episode.data.series_order ?? 0).padStart(2, "0")}
+                    </span>
+                    <span class="episode__text">
+                      <span class="episode__title">{episode.data.title}</span>
+                      <span class="episode__summary">
+                        {episode.data.excerpt ?? episode.data.description}
+                      </span>
+                    </span>
+                    <time
+                      class="episode__date"
+                      datetime={episode.data.date.toISOString()}
+                    >
+                      {formatDate(episode.data.date)}
+                    </time>
+                  </a>
+                </li>
+              ))}
+              {upcoming.map((episode) => (
+                <li>
+                  <span class="episode episode--upcoming">
+                    <span class="episode__number">
+                      {String(episode.data.series_order ?? 0).padStart(2, "0")}
+                    </span>
+                    <span class="episode__text">
+                      <span class="episode__title">{episode.data.title}</span>
+                    </span>
+                    <span class="episode__date">Coming soon</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </section>
+    </div>
+
+    <aside class="series-layout__aside side-card" aria-label="Course progress">
+      {
+        series.data.thumbnail ? (
+          <Image
+            class="side-card__image"
+            src={series.data.thumbnail}
+            alt=""
+            widths={responsiveWidths(series.data.thumbnail, [400, 800])}
+            sizes="320px"
+          />
+        ) : null
+      }
+      <p class="side-card__stat">
+        <strong>{episodes.length}</strong>
+        {total > 0 ? ` of ${total}` : ""} episode{
+          Math.max(total, episodes.length) === 1 ? "" : "s"
+        } published
+      </p>
+      <span class="progress" aria-hidden="true">
+        <span class="progress__bar" style={`width: ${Math.round(progress * 100)}%`}
+        ></span>
+      </span>
+      {
+        first ? (
+          <a class="btn btn--primary btn--block" href={`/blog/${first.id}/`}>
+            Start with episode {first.data.series_order}
+          </a>
+        ) : null
+      }
+      <a class="side-card__link" href="/courses/">← All courses</a>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,127 +1,177 @@
 ---
-import type { ImageMetadata } from "astro";
+import type { MarkdownHeading } from "astro";
 import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
 import { responsiveWidths } from "@/utils/images";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import TagPill from "@/components/TagPill.astro";
+import { tagMap } from "@/data/tags";
+import { getSeriesContext, levelLabels, typeLabels } from "@/utils/series";
 import "katex/dist/katex.min.css";
 
 type Props = {
-  title: string;
-  description?: string;
-  date: Date;
-  updated?: Date;
-  tags?: string[];
-  thumbnail?: ImageMetadata;
+  entry: CollectionEntry<"posts">;
+  headings: MarkdownHeading[];
+  readingTime?: number;
   /** Link preview image URL (see src/pages/og/). */
   socialImage?: string;
-  type?: "article" | "course" | "note" | "devlog";
-  series?: string;
-  series_order?: number;
-  level?: "beginner" | "intermediate" | "advanced";
-  readingTime?: number;
 };
 
+const { entry, headings, readingTime, socialImage } = Astro.props;
 const {
   title,
   description,
+  excerpt,
   date,
   updated,
-  tags = [],
+  tags,
   thumbnail,
-  socialImage,
-  type = "article",
-  series,
-  series_order,
+  type,
   level,
-  readingTime,
-} = Astro.props;
+  objectives,
+  prerequisites,
+  estimated_time,
+} = entry.data;
 
-const typeLabels: Record<string, string> = {
-  article: "Article",
-  course: "Course",
-  note: "Dev note",
-  devlog: "Devlog",
-};
-const typeLabel = typeLabels[type] ?? "Article";
+const series = await getSeriesContext(entry);
+const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString("en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  d.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
+
+const kicker = [
+  series && entry.data.series_order != null
+    ? `Episode ${entry.data.series_order}`
+    : undefined,
+  typeLabels[type],
+  level ? levelLabels[level] : undefined,
+]
+  .filter(Boolean)
+  .join(" · ");
+
+const pad = (n?: number) => String(n ?? 0).padStart(2, "0");
+const hasRails = Boolean(series) || toc.length > 1;
 ---
 
 <BaseLayout
   title={title}
-  description={description}
+  description={description ?? excerpt}
   image={socialImage}
   ogType="article"
   publishedTime={date}
   modifiedTime={updated}
   tags={tags}
+  section={series ? "/courses/" : "/blog/"}
+  wide
 >
-  <article class="article-shell" data-pagefind-body>
-    <header class="article-hero card">
-      {
-        series ? (
-          <div>
-            <span class="article-series-badge">
-              ◈ Series{series_order != null ? ` · Part ${series_order}` : ""}
-              {series ? ` · ${series}` : ""}
-            </span>
-          </div>
-        ) : null
-      }
+  <div class="reading-progress" slot="header" aria-hidden="true">
+    <div class="reading-progress__bar"></div>
+  </div>
 
-      <p class="eyebrow">{typeLabel}</p>
-      <h1 class="article-title">{title}</h1>
-
-      {description ? <p class="lede lede--wide">{description}</p> : null}
-
-      <div class="article-byline">
-        <time datetime={date.toISOString()}>{fmt(date)}</time>
-        {
-          updated ? (
-            <>
-              <span class="byline-sep" aria-hidden="true">
-                ·
-              </span>
-              <span>Updated {fmt(updated)}</span>
-            </>
-          ) : null
-        }
-        {
-          readingTime ? (
-            <>
-              <span class="byline-sep" aria-hidden="true">
-                ·
-              </span>
-              <span>{readingTime} min read</span>
-            </>
-          ) : null
-        }
-        {
-          level ? (
-            <>
-              <span class="byline-sep" aria-hidden="true">
-                ·
-              </span>
-              <span class={`article-badge article-badge--level-${level}`}>
-                {level}
-              </span>
-            </>
-          ) : null
-        }
-      </div>
-
-      {
-        tags.length > 0 ? (
-          <div class="tag-row">
-            {tags.map((tag) => (
-              <TagPill slug={tag} href={`/tags/${tag}/`} />
+  <div class:list={["article-grid", { "article-grid--rails": hasRails }]}>
+    {
+      series ? (
+        <aside class="series-rail" aria-label="In this series">
+          <a class="series-rail__back" href={`/courses/${series.series.id}/`}>
+            ← {series.series.data.title}
+          </a>
+          <span class="progress" aria-hidden="true">
+            <span
+              class="progress__bar"
+              style={`width: ${Math.round(series.progress * 100)}%`}
+            />
+          </span>
+          <ol class="series-rail__list">
+            {series.episodes.map((episode) => (
+              <li>
+                <a
+                  class="series-rail__item"
+                  href={`/blog/${episode.id}/`}
+                  aria-current={episode.id === entry.id ? "page" : undefined}
+                >
+                  <span class="series-rail__number">
+                    {pad(episode.data.series_order)}
+                  </span>
+                  {episode.data.title}
+                </a>
+              </li>
             ))}
+            {series.upcoming.map((episode) => (
+              <li>
+                <span class="series-rail__item series-rail__item--upcoming">
+                  <span class="series-rail__number">
+                    {pad(episode.data.series_order)}
+                  </span>
+                  {episode.data.title}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      ) : (
+        <div class="series-rail" />
+      )
+    }
+
+    <article class="article" data-pagefind-body>
+      <header class="article__head">
+        <p class="article__kicker">
+          {
+            series ? (
+              <a href={`/courses/${series.series.id}/`}>
+                {series.series.data.title}
+              </a>
+            ) : null
+          }
+          {series ? <span aria-hidden="true"> · </span> : null}
+          {kicker}
+        </p>
+        <h1 class="article__title">{title}</h1>
+        {description ? <p class="article__lede">{description}</p> : null}
+        <p class="article__byline">
+          <time datetime={date.toISOString()}>{fmt(date)}</time>
+          {
+            updated && updated.getTime() !== date.getTime() ? (
+              <span>Updated {fmt(updated)}</span>
+            ) : null
+          }
+          {
+            estimated_time ? (
+              <span>{estimated_time}</span>
+            ) : readingTime ? (
+              <span>{readingTime} min read</span>
+            ) : null
+          }
+          {
+            tags.map((tag) => (
+              <a href={`/tags/${tag}/`}>#{tagMap[tag]?.label ?? tag}</a>
+            ))
+          }
+        </p>
+      </header>
+
+      {
+        objectives.length > 0 || prerequisites.length > 0 ? (
+          <div class="info-boxes">
+            {objectives.length > 0 ? (
+              <section class="info-box info-box--objectives">
+                <h2>In this episode</h2>
+                <ul>
+                  {objectives.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+            {prerequisites.length > 0 ? (
+              <section class="info-box info-box--prerequisites">
+                <h2>Before you start</h2>
+                <ul>
+                  {prerequisites.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
         ) : null
       }
@@ -129,27 +179,130 @@ const fmt = (d: Date) =>
       {
         thumbnail ? (
           <Image
-            class="article-thumbnail"
+            class="article__cover"
             src={thumbnail}
-            alt={title}
+            alt=""
             widths={responsiveWidths(thumbnail, [640, 960, 1280])}
-            sizes="(max-width: 900px) 100vw, 900px"
+            sizes="(max-width: 900px) 100vw, 720px"
             loading="eager"
             fetchpriority="high"
           />
         ) : null
       }
-    </header>
 
-    <div class="article-body">
       <div class="prose">
         <slot />
       </div>
-    </div>
 
-    <footer class="article-footer card">
-      <p class="eyebrow">Navigation</p>
-      <a class="button-secondary" href="/blog/">← All articles</a>
-    </footer>
-  </article>
+      <nav class="episode-nav" aria-label={series ? "Episode navigation" : "More reading"}>
+        {
+          series ? (
+            <>
+              {series.previous ? (
+                <a class="episode-nav__link" href={`/blog/${series.previous.id}/`}>
+                  <span class="episode-nav__label">← Previous episode</span>
+                  <span class="episode-nav__title">{series.previous.data.title}</span>
+                </a>
+              ) : (
+                <a class="episode-nav__link" href={`/courses/${series.series.id}/`}>
+                  <span class="episode-nav__label">← Back to</span>
+                  <span class="episode-nav__title">Course overview</span>
+                </a>
+              )}
+              {series.next ? (
+                <a
+                  class="episode-nav__link episode-nav__link--next"
+                  href={`/blog/${series.next.id}/`}
+                >
+                  <span class="episode-nav__label">Next episode →</span>
+                  <span class="episode-nav__title">{series.next.data.title}</span>
+                </a>
+              ) : series.nextUpcoming ? (
+                <span class="episode-nav__link episode-nav__link--next episode-nav__link--upcoming">
+                  <span class="episode-nav__label">Next episode · coming soon</span>
+                  <span class="episode-nav__title">
+                    {series.nextUpcoming.data.title}
+                  </span>
+                </span>
+              ) : (
+                <a
+                  class="episode-nav__link episode-nav__link--next"
+                  href={`/courses/${series.series.id}/`}
+                >
+                  <span class="episode-nav__label">End of the course →</span>
+                  <span class="episode-nav__title">Course overview</span>
+                </a>
+              )}
+            </>
+          ) : (
+            <a class="episode-nav__link" href="/blog/">
+              <span class="episode-nav__label">← Back to</span>
+              <span class="episode-nav__title">All articles</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length > 1 ? (
+        <aside class="toc" aria-labelledby="toc-title">
+          <p class="toc__title" id="toc-title">On this page</p>
+          <ul class="toc__list">
+            {toc.map((heading) => (
+              <li>
+                <a
+                  class:list={["toc__link", { "toc__link--sub": heading.depth === 3 }]}
+                  href={`#${heading.slug}`}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : (
+        <div class="toc" />
+      )
+    }
+  </div>
 </BaseLayout>
+
+<script>
+  // Reading progress bar.
+  const bar = document.querySelector<HTMLElement>(".reading-progress__bar");
+  const article = document.querySelector<HTMLElement>(".article");
+  if (bar && article) {
+    const update = () => {
+      const rect = article.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const ratio = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    update();
+    document.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+
+  // Highlight the section being read in the table of contents.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc__link")];
+  const targets = links
+    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+  if (targets.length > 0) {
+    const setActive = () => {
+      const offset = 120;
+      let current = targets[0];
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top - offset <= 0) current = target;
+      }
+      links.forEach((link) => {
+        if (decodeURIComponent(link.hash.slice(1)) === current.id)
+          link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    setActive();
+    document.addEventListener("scroll", setActive, { passive: true });
+  }
+</script>

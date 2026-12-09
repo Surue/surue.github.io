@@ -1,0 +1,73 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SeriesCard from "@/components/SeriesCard.astro";
+import { getAllSeries, statusLabels } from "@/utils/series";
+
+const allSeries = await getAllSeries();
+const statuses = ["in-progress", "complete", "planned"] as const;
+const counts = Object.fromEntries(
+  statuses.map((status) => [
+    status,
+    allSeries.filter((item) => item.series.data.status === status).length,
+  ]),
+);
+---
+
+<BaseLayout
+  title="Courses"
+  description="Game programming courses in episodes: procedural generation, Git, a complete tower defense, and a custom engine journal."
+>
+  <header class="page-head">
+    <p class="kicker">Courses</p>
+    <h1 class="page-head__title">Learn a topic from start to finish</h1>
+    <p class="page-head__lede">
+      Each course is a series of episodes, meant to be read in order. Every
+      episode lists what you will learn and what you need to know first.
+    </p>
+  </header>
+
+  <div class="filter-bar" role="group" aria-label="Filter by status" hidden>
+    <button type="button" class="filter-chip" aria-pressed="true" data-filter="all"
+      >All <span>{allSeries.length}</span></button
+    >
+    {
+      statuses.map((status) => (
+        <button
+          type="button"
+          class="filter-chip"
+          aria-pressed="false"
+          data-filter={status}
+        >
+          {statusLabels[status]} <span>{counts[status]}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="series-grid series-grid--hub" data-filter-target>
+    {allSeries.map((item) => <SeriesCard item={item} headingLevel="h2" />)}
+  </div>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".filter-bar");
+  const cards = document.querySelectorAll<HTMLElement>(
+    "[data-filter-target] [data-status]",
+  );
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-filter]",
+      );
+      if (!button) return;
+      const filter = button.dataset.filter;
+      bar
+        .querySelectorAll("[data-filter]")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      cards.forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.status !== filter;
+      });
+    });
+  }
+</script>

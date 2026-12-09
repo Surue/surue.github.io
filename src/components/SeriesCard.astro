@@ -1,0 +1,32 @@
+---
+import {
+  episodeCountLabel,
+  levelLabels,
+  statusLabels,
+  type SeriesWithEpisodes,
+} from "@/utils/series";
+
+type Props = {
+  item: SeriesWithEpisodes;
+  headingLevel?: "h2" | "h3";
+};
+
+const { item, headingLevel: Heading = "h3" } = Astro.props;
+const { series } = item;
+---
+
+<a
+  class="series-card"
+  href={`/courses/${series.id}/`}
+  data-status={series.data.status}
+>
+  <span class="series-card__top">
+    <span class={`status status--${series.data.status}`}
+      >{statusLabels[series.data.status]}</span
+    >
+    <span class="pill">{levelLabels[series.data.level]}</span>
+  </span>
+  <Heading class="series-card__title">{series.data.title}</Heading>
+  <span class="series-card__summary">{series.data.description}</span>
+  <span class="series-card__count">{episodeCountLabel(item)}</span>
+</a>
